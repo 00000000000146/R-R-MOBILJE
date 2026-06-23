@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R&R Furniture — Bespoke Custom Furniture, Tetovo</title>
+<meta name="description" content="R&R Furniture — over 15 years of custom woodworking craftsmanship in Tetovo, North Macedonia. Request a quote for bespoke kitchen, bedroom, living room, and office furniture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal: #1A1A1A;
+    --charcoal-soft: #232220;
+    --charcoal-line: #3a3733;
+    --cream: #F4F4F0;
+    --cream-dim: #c9c7bf;
+    --brass: #C5A880;
+    --brass-bright: #d9bd91;
+    --brass-dim: #8d7656;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--charcoal);
+    color:var(--cream);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--brass-bright);
+    outline-offset:3px;
+  }
+
+  /* ===== Ambient joinery-line motif (signature element) ===== */
+  .joinery-svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(26,26,26,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--charcoal-line);
+  }
+
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.5rem;
+    font-weight:600;
+    letter-spacing:0.01em;
+    display:flex;
+    align-items:baseline;
+    gap:2px;
+  }
+  .logo .amp{ color:var(--brass); }
+
+  nav.main-nav{
+    display:flex;
+    align-items:center;
+    gap:40px;
+  }
+
+  nav.main-nav a.nav-link{
+    font-size:0.92rem;
+    color:var(--cream-dim);
+    letter-spacing:0.02em;
+    transition:color 0.2s ease;
+    position:relative;
+  }
+  nav.main-nav a.nav-link:hover{ color:var(--cream); }
+  nav.main-nav a.nav-link::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-6px;
+    width:0; height:1px;
+    background:var(--brass);
+    transition:width 0.25s ease;
+  }
+  nav.main-nav a.nav-link:hover::after{ width:100%; }
+
+  .header-actions{ display:flex; align-items:center; gap:18px; }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:13px 26px;
+    font-size:0.88rem;
+    font-weight:500;
+    letter-spacing:0.02em;
+    border-radius:2px;
+    cursor:pointer;
+    transition:transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--brass);
+    color:var(--charcoal);
+    border:1px solid var(--brass);
+  }
+  .btn-primary:hover{ background:var(--brass-bright); transform:translateY(-1px); }
+  .btn-outline{
+    background:transparent;
+    color:var(--cream);
+    border:1px solid var(--charcoal-line);
+  }
+  .btn-outline:hover{ border-color:var(--brass); color:var(--brass-bright); transform:translateY(-1px); }
+
+  .call-now{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 20px;
+    font-size:0.86rem;
+    font-weight:500;
+    border:1px solid var(--brass-dim);
+    border-radius:2px;
+    color:var(--brass-bright);
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .call-now:hover{ background:var(--brass); color:var(--charcoal); }
+  .call-now svg{ width:14px; height:14px; flex-shrink:0; }
+
+  .mobile-toggle{ display:none; }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    padding:140px 32px 120px;
+    overflow:hidden;
+    border-bottom:1px solid var(--charcoal-line);
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:1;
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:28px;
+    color:var(--brass);
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  .eyebrow::before{
+    content:'';
+    width:34px; height:1px;
+    background:var(--brass-dim);
+  }
+
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    max-width:880px;
+    margin-bottom:28px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--brass-bright);
+  }
+
+  .hero-sub{
+    max-width:560px;
+    font-size:1.13rem;
+    color:var(--cream-dim);
+    margin-bottom:46px;
+  }
+
+  .hero-ctas{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    align-items:center;
+  }
+
+  .hero-phone-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:11px;
+    font-size:1rem;
+    font-weight:500;
+    color:var(--cream);
+    border-bottom:1px solid var(--charcoal-line);
+    padding-bottom:13px;
+    padding-top:13px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .hero-phone-cta svg{ width:17px; height:17px; color:var(--brass); flex-shrink:0; }
+  .hero-phone-cta:hover{ border-color:var(--brass); color:var(--brass-bright); }
+
+  .hero-stats{
+    display:flex;
+    gap:56px;
+    margin-top:90px;
+    padding-top:40px;
+    border-top:1px solid var(--charcoal-line);
+    flex-wrap:wrap;
+  }
+  .stat-num{
+    font-family:'Fraunces', serif;
+    font-size:2.4rem;
+    color:var(--brass-bright);
+    font-weight:500;
+    line-height:1;
+  }
+  .stat-label{
+    font-size:0.82rem;
+    color:var(--cream-dim);
+    margin-top:8px;
+    letter-spacing:0.02em;
+  }
+
+  /* ===== Section scaffolding ===== */
+  section{ position:relative; }
+
+  .section-pad{ padding:110px 32px; }
+
+  .section-head{
+    margin-bottom:64px;
+    max-width:640px;
+  }
+
+  .section-eyebrow{
+    color:var(--brass);
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-weight:500;
+    margin-bottom:18px;
+    display:block;
+  }
+
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 2.9rem);
+  }
+
+  /* ===== About ===== */
+  .about{ border-bottom:1px solid var(--charcoal-line); }
+
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:80px;
+    align-items:start;
+  }
+
+  .about-lead{
+    font-size:1.3rem;
+    color:var(--cream);
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    line-height:1.45;
+    margin-bottom:30px;
+  }
+
+  .about-body p{
+    color:var(--cream-dim);
+    margin-bottom:20px;
+    font-size:1rem;
+  }
+
+  .about-marks{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    border-top:1px solid var(--charcoal-line);
+  }
+
+  .mark-row{
+    display:flex;
+    align-items:baseline;
+    gap:24px;
+    padding:28px 0;
+    border-bottom:1px solid var(--charcoal-line);
+  }
+  .mark-row .mark-label{
+    font-family:'Fraunces', serif;
+    font-size:1.05rem;
+    color:var(--brass-bright);
+    flex:0 0 150px;
+  }
+  .mark-row .mark-detail{
+    color:var(--cream-dim);
+    font-size:0.95rem;
+  }
+
+
+  /* ===== Kitchen Showcase ===== */
+  .kitchen-showcase {
+    border-bottom: 1px solid var(--charcoal-line);
+    overflow: hidden;
+  }
+
+  .showcase-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 560px;
+  }
+
+  .showcase-image {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .showcase-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .showcase-image:hover img { transform: scale(1.03); }
+
+  .showcase-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px 64px;
+    background: var(--charcoal-soft);
+    border-left: 1px solid var(--charcoal-line);
+  }
+
+  .showcase-copy h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin-bottom: 22px;
+  }
+
+  .showcase-copy p {
+    color: var(--cream-dim);
+    margin-bottom: 18px;
+    font-size: 1rem;
+  }
+
+  .showcase-copy .btn { margin-top: 14px; align-self: flex-start; }
+
+  /* ===== About photo strip ===== */
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 2px;
+    display: block;
+    margin-bottom: 40px;
+    border: 1px solid var(--charcoal-line);
+  }
+
+  /* ===== Process ===== */
+  .process{ border-bottom:1px solid var(--charcoal-line); }
+
+  .process-list{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .process-step{
+    display:grid;
+    grid-template-columns:90px 1fr 1fr;
+    gap:40px;
+    padding:36px 0;
+    border-top:1px solid var(--charcoal-line);
+    align-items:start;
+  }
+  .process-list .process-step:last-child{ border-bottom:1px solid var(--charcoal-line); }
+
+  .step-num{
+    font-family:'Fraunces', serif;
+    font-size:1.6rem;
+    color:var(--brass);
+    font-weight:400;
+  }
+
+  .step-title{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;
+    font-weight:500;
+    padding-top:2px;
+  }
+
+  .step-detail{
+    color:var(--cream-dim);
+    font-size:0.97rem;
+  }
+
+  /* ===== Capabilities / Materials ===== */
+  .capabilities{
+    border-bottom:1px solid var(--charcoal-line);
+    background:var(--charcoal-soft);
+  }
+
+  .cap-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--charcoal-line);
+    border:1px solid var(--charcoal-line);
+  }
+
+  .cap-card{
+    background:var(--charcoal-soft);
+    padding:38px 34px;
+  }
+
+  .cap-icon{
+    width:34px;
+    height:34px;
+    margin-bottom:22px;
+    color:var(--brass);
+  }
+  .cap-icon svg{ width:100%; height:100%; }
+
+  .cap-title{
+    font-family:'Fraunces', serif;
+    font-size:1.18rem;
+    font-weight:500;
+    margin-bottom:12px;
+  }
+
+  .cap-detail{
+    color:var(--cream-dim);
+    font-size:0.93rem;
+  }
+
+  /* ===== Quote section ===== */
+  .quote-section{
+    border-bottom:1px solid var(--charcoal-line);
+    background:var(--charcoal-soft);
+  }
+
+  .quote-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:70px;
+  }
+
+  .quote-aside p{
+    color:var(--cream-dim);
+    margin-bottom:24px;
+  }
+
+  .quote-aside .call-block{
+    margin-top:40px;
+    padding-top:32px;
+    border-top:1px solid var(--charcoal-line);
+  }
+  .quote-aside .call-block-label{
+    font-size:0.8rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+    margin-bottom:12px;
+  }
+  .quote-aside .call-block a{
+    font-family:'Fraunces', serif;
+    font-size:1.7rem;
+    color:var(--brass-bright);
+    transition:color 0.2s ease;
+  }
+  .quote-aside .call-block a:hover{ color:var(--cream); }
+
+  form.quote-form{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+
+  .field{ display:flex; flex-direction:column; gap:9px; }
+
+  .field label{
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    color:var(--cream-dim);
+  }
+
+  .field input,
+  .field select,
+  .field textarea{
+    background:transparent;
+    border:1px solid var(--charcoal-line);
+    border-radius:2px;
+    padding:14px 16px;
+    color:var(--cream);
+    font-family:'Inter', sans-serif;
+    font-size:0.95rem;
+    transition:border-color 0.2s ease;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus{
+    border-color:var(--brass);
+    outline:none;
+  }
+
+  .field select{
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23C5A880' d='M4 6l4 4 4-4z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 16px center;
+    cursor:pointer;
+  }
+  .field select option{ background:var(--charcoal); color:var(--cream); }
+
+  .field textarea{
+    resize:vertical;
+    min-height:120px;
+    font-family:'Inter', sans-serif;
+  }
+
+  .form-note{
+    font-size:0.82rem;
+    color:var(--cream-dim);
+    margin-top:-6px;
+  }
+
+  .quote-form .btn-primary{
+    align-self:flex-start;
+    margin-top:8px;
+    padding:16px 38px;
+  }
+
+  /* ===== FAQ ===== */
+  .faq{ border-bottom:1px solid var(--charcoal-line); }
+
+  .faq-list{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .faq-item{
+    border-top:1px solid var(--charcoal-line);
+    padding:30px 0;
+  }
+  .faq-list .faq-item:last-child{ border-bottom:1px solid var(--charcoal-line); }
+
+  .faq-q{
+    display:flex;
+    align-items:baseline;
+    gap:18px;
+    font-family:'Fraunces', serif;
+    font-size:1.1rem;
+    font-weight:500;
+    margin-bottom:12px;
+  }
+  .faq-q span.q-mark{ color:var(--brass); flex-shrink:0; }
+
+  .faq-a{
+    color:var(--cream-dim);
+    font-size:0.96rem;
+    max-width:760px;
+    padding-left:30px;
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    padding:70px 32px 40px;
+  }
+
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:50px;
+    padding-bottom:50px;
+    border-bottom:1px solid var(--charcoal-line);
+  }
+
+  .footer-logo{
+    font-family:'Fraunces', serif;
+    font-size:1.4rem;
+    font-weight:600;
+    margin-bottom:18px;
+  }
+  .footer-logo .amp{ color:var(--brass); }
+
+  .footer-tagline{
+    color:var(--cream-dim);
+    font-size:0.92rem;
+    max-width:280px;
+  }
+
+  .footer-col-label{
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:18px;
+  }
+
+  .footer-col a, .footer-col p{
+    display:block;
+    color:var(--cream-dim);
+    font-size:0.92rem;
+    margin-bottom:10px;
+    transition:color 0.2s ease;
+  }
+  .footer-col a:hover{ color:var(--brass-bright); }
+
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:30px;
+    font-size:0.82rem;
+    color:var(--cream-dim);
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width:900px){
+    nav.main-nav{ display:none; }
+    .about-grid, .quote-grid{ grid-template-columns:1fr; gap:48px; }
+    .footer-grid{ grid-template-columns:1fr; gap:36px; }
+    .hero-stats{ gap:36px; }
+    .form-row{ grid-template-columns:1fr; }
+    .call-now span.call-text{ display:none; }
+    .showcase-inner { grid-template-columns: 1fr; }
+    .showcase-copy { padding: 48px 28px; border-left: none; border-top: 1px solid var(--charcoal-line); }
+    .process-step{ grid-template-columns:60px 1fr; }
+    .process-step .step-detail{ grid-column:1 / -1; padding-left:0; margin-top:6px; }
+    .cap-grid{ grid-template-columns:1fr; }
+  }
+
+  @media (max-width:560px){
+    .header-inner{ padding:18px 20px; }
+    .hero{ padding:100px 20px 80px; }
+    .section-pad{ padding:80px 20px; }
+    .wrap{ padding:0 20px; }
+    .hero-stats{ margin-top:60px; }
+    .stat-num{ font-size:2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#top" class="logo">R<span class="amp">&amp;</span>R <span style="color:var(--cream-dim); font-weight:400; font-size:0.65em; margin-left:6px;">FURNITURE</span></a>
+    <nav class="main-nav">
+      <a href="#top" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#process" class="nav-link">Process</a>
+      <a href="#capabilities" class="nav-link">Materials</a>
+      <a href="#quote" class="nav-link">Request a Quote</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+38970224575" class="call-now">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="call-text">Call Now</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <svg class="joinery-svg" viewBox="0 0 1180 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#C5A880" stroke-width="1" fill="none" opacity="0.16">
+        <!-- dovetail joint outline, right side -->
+        <path d="M760 120 L760 620 M940 120 L940 620" />
+        <path d="M760 160 L800 190 L800 240 L760 270" />
+        <path d="M760 310 L800 340 L800 390 L760 420" />
+        <path d="M760 460 L800 490 L800 540 L760 570" />
+        <path d="M940 160 L900 190 L900 240 L940 270" />
+        <path d="M940 310 L900 340 L900 390 L940 420" />
+        <path d="M940 460 L900 490 L900 540 L940 570" />
+      </g>
+      <g stroke="#C5A880" stroke-width="1" fill="none" opacity="0.1">
+        <circle cx="1040" cy="200" r="3" />
+        <circle cx="1040" cy="280" r="3" />
+        <circle cx="1040" cy="360" r="3" />
+        <line x1="1000" y1="160" x2="1000" y2="400" />
+        <line x1="1080" y1="160" x2="1080" y2="400" />
+      </g>
+      <g stroke="#C5A880" stroke-width="0.75" fill="none" opacity="0.12">
+        <path d="M40 650 L1140 650" stroke-dasharray="2 6" />
+        <path d="M70 650 L70 670 M1110 650 L1110 670" />
+      </g>
+    </svg>
+
+    <div class="hero-content">
+      <div class="eyebrow">Custom Woodworking &mdash; Tetovo, North Macedonia</div>
+      <h1>Bespoke furniture,<br><em>crafted for your space.</em></h1>
+      <p class="hero-sub">Over 15 years of custom woodworking in Tetovo &mdash; kitchens, kitchen islands, beds, wardrobes, wall panels, mirrors, shelves, and special commissions, built to your exact dimensions.</p>
+      <div class="hero-ctas">
+        <a href="#quote" class="btn btn-primary">Request a Quote</a>
+        <a href="tel:+38970224575" class="hero-phone-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +389 70 224 575
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Years of craftsmanship</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Made to custom dimensions</div>
+        </div>
+        <div>
+          <div class="stat-num">Local</div>
+          <div class="stat-label">Delivery around Tetovo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KITCHEN SHOWCASE ===== -->
+  <section class="kitchen-showcase">
+    <div class="showcase-inner">
+      <div class="showcase-image">
+        <img src="kitchen.jpg"
+             alt="Custom kitchen with hand-built cabinetry, marble island, and open shelving — R&R Furniture, Tetovo"
+             loading="lazy">
+      </div>
+      <div class="showcase-copy">
+        <span class="section-eyebrow">Kitchen Specialists</span>
+        <h2>The kitchen is where craftsmanship lives every day.</h2>
+        <p>Kitchens are where our work is tested hardest — daily use, heat, water, and the weight of everything stored inside. That's why we build them the way furniture was always built well: measured to your exact space, joined for structural integrity, and finished to hold up.</p>
+        <p>From full floor-to-ceiling cabinetry and glass-door uppers to fitted kitchen islands with integrated drawers and open understorage — every R&R kitchen is designed around how you actually cook and the exact shape of your room.</p>
+        <a href="#quote" class="btn btn-primary">Request a Kitchen Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about section-pad" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">About R&amp;R Furniture</span>
+        <h2>Fifteen years of fitting furniture to the room, not the room to the furniture.</h2>
+      </div>
+
+      <img src="kitchen.jpg"
+           class="about-photo"
+           alt="Interior view of a custom-built R&R Furniture kitchen — hand-joined cabinetry and fitted island, Tetovo"
+           loading="lazy">
+
+      <div class="about-grid">
+        <div>
+          <p class="about-lead">R&amp;R Furniture was built on one premise: every piece should be drawn around the space it will occupy, not selected from a catalogue and forced to fit.</p>
+          <div class="about-body">
+            <p>For over fifteen years our Tetovo workshop has designed and built to order: kitchens and kitchen islands, beds and bedroom wardrobes, wall panels, mirrors, shelving, and occasional special commissions. Every project starts with a conversation about the room &mdash; its corners, its light, what it needs to do.</p>
+            <p>We work in solid woods and considered materials, joined with traditional techniques and finished to a standard that holds up to daily use. The result is furniture that reads as part of the building, not an addition to it.</p>
+            <p>We deliver and install within Tetovo and the surrounding area. If you're unsure whether we cover your location, just ask when you get in touch.</p>
+          </div>
+        </div>
+
+        <div class="about-marks">
+          <div class="mark-row">
+            <span class="mark-label">Materials</span>
+            <span class="mark-detail">Solid hardwoods, custom veneers, and finishes selected per project &mdash; nothing built from a fixed parts catalogue.</span>
+          </div>
+          <div class="mark-row">
+            <span class="mark-label">Method</span>
+            <span class="mark-detail">Measured on site, drawn to scale, and joined using traditional joinery for long-term structural integrity.</span>
+          </div>
+          <div class="mark-row">
+            <span class="mark-label">What We Build</span>
+            <span class="mark-detail">Kitchens, kitchen islands, beds, wardrobes, wall panels, mirrors, shelving &mdash; and special commissions on request.</span>
+          </div>
+          <div class="mark-row">
+            <span class="mark-label">Delivery</span>
+            <span class="mark-detail">Workshop on Karaorman Rd, Tetovo. Delivery and installation available in Tetovo and nearby areas &mdash; contact us to confirm your location.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section class="process section-pad" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">How a Project Comes Together</span>
+        <h2>From first call to finished piece.</h2>
+      </div>
+
+      <div class="process-list">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div class="step-title">Consultation</div>
+          <div class="step-detail">We start with a conversation &mdash; in person at the workshop or by phone &mdash; about the room, how it's used, and what you want the piece to do. No commitment, no charge.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div class="step-title">Measure &amp; Design</div>
+          <div class="step-detail">We visit the space to take exact measurements, then produce scaled drawings so you can see proportions, materials, and finish before anything is built.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div class="step-title">Quote &amp; Materials</div>
+          <div class="step-detail">Once the design is set, we confirm timber, hardware, and finish, and provide a fixed quote with a realistic build timeline.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div class="step-title">Workshop Build</div>
+          <div class="step-detail">Every piece is built and joined by hand in our Tetovo workshop, with regular updates as the work progresses.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">05</div>
+          <div class="step-title">Delivery &amp; Install</div>
+          <div class="step-detail">We deliver and install on site, checking fit and finish in the room before we consider the project complete.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAPABILITIES / MATERIALS ===== -->
+  <section class="capabilities section-pad" id="capabilities">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Materials &amp; Capabilities</span>
+        <h2>Built from real materials, joined to last.</h2>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-card">
+          <div class="cap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+          </div>
+          <div class="cap-title">Solid Hardwoods</div>
+          <div class="cap-detail">Oak, beech, walnut, and regional timbers selected per project for grain, durability, and how they'll age in the space.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg>
+          </div>
+          <div class="cap-title">Custom Cabinetry</div>
+          <div class="cap-detail">Kitchens, wardrobes, and built-in storage measured to the millimetre and fitted flush to walls, ceilings, and uneven floors.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3v18M18 3v18M3 9h6M15 9h6M3 15h6M15 15h6"/></svg>
+          </div>
+          <div class="cap-title">Traditional Joinery</div>
+          <div class="cap-detail">Mortise-and-tenon, dovetail, and dowel joints used where they belong, for structural strength that doesn't rely on hardware alone.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div class="cap-title">Realistic Timelines</div>
+          <div class="cap-detail">Most single pieces are completed in 3&ndash;6 weeks; full-room projects are scoped and scheduled clearly at the quote stage.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <div class="cap-title">Finish &amp; Hardware</div>
+          <div class="cap-detail">Oils, lacquers, and stains matched to the room, with hardware sourced to suit the piece rather than a fixed standard kit.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21l6-6M21 3l-6 6M9 9L3 3M15 15l6 6"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </div>
+          <div class="cap-title">Local Delivery &amp; Install</div>
+          <div class="cap-detail">We deliver and install in Tetovo and the immediately surrounding area. Get in touch to confirm we cover your location before ordering.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUOTE ===== -->
+  <section class="quote-section section-pad" id="quote">
+    <div class="wrap">
+      <div class="quote-grid">
+        <div class="quote-aside">
+          <span class="section-eyebrow">Request a Quote</span>
+          <h2 style="font-size:clamp(1.9rem, 3.4vw, 2.5rem); margin-bottom:24px;">Tell us about your space.</h2>
+          <p>Share a few details about the room and the piece you have in mind, and we'll follow up to arrange measurements and a design discussion. There's no charge and no obligation for a quote.</p>
+          <p>Prefer to talk it through first? Call the workshop directly &mdash; we're happy to walk through ideas before you commit anything to a form.</p>
+          <p style="font-size:0.9rem; color:var(--cream-dim); border-left:2px solid var(--brass-dim); padding-left:14px; margin-top:4px;">We deliver and install in Tetovo and nearby areas. Please mention your location in the form so we can confirm availability.</p>
+
+          <div class="call-block">
+            <div class="call-block-label">Call the Workshop</div>
+            <a href="tel:+38970224575">+389 70 224 575</a>
+          </div>
+        </div>
+
+        <form class="quote-form" id="quoteForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" required autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" required autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ptype">Project Type</label>
+            <select id="ptype" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="kitchen">Kitchen</option>
+              <option value="kitchen_island">Kitchen Island</option>
+              <option value="bed">Bed</option>
+              <option value="wardrobe">Wardrobe / Closet</option>
+              <option value="wall_panels">Wall Panels</option>
+              <option value="mirror">Mirror</option>
+              <option value="shelving">Shelving</option>
+              <option value="special">Special Commission</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="details">Project Description / Dimensions</label>
+            <textarea id="details" placeholder="Tell us about the space, rough dimensions, materials in mind, and timeline."></textarea>
+            <span class="form-note">The more detail you give us, the more accurate your first quote will be.</span>
+          </div>
+
+          <div id="formStatus" style="display:none;" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <span id="btnText">Get My Custom Quote</span>
+            <span id="btnSpinner" style="display:none;">Sending…</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq section-pad">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">Common Questions</span>
+        <h2>What to expect, before you call.</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q"><span class="q-mark">&mdash;</span>How long does a custom piece take to build?</div>
+          <div class="faq-a">Most single pieces, like a wardrobe or dining table, take three to six weeks from approved design to delivery. Full kitchens and multi-room projects run longer and are scoped individually once we've measured the space.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="q-mark">&mdash;</span>Do you work from my own design or sketch?</div>
+          <div class="faq-a">Yes. Many clients arrive with a rough idea, a sketch, or a photo of something they liked. We'll refine it into a buildable design that fits your exact measurements and materials.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="q-mark">&mdash;</span>Is the initial quote free?</div>
+          <div class="faq-a">Yes. The consultation, measurement, and first quote carry no charge and no obligation. You only commit once you're happy with the design and price.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="q-mark">&mdash;</span>Do you deliver outside Tetovo?</div>
+          <div class="faq-a">We deliver and install in Tetovo and the areas immediately surrounding it. We don't ship region-wide. Mention your exact location in the quote form and we'll confirm straight away whether we cover it.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="q-mark">&mdash;</span>Can you match existing furniture or trim in my home?</div>
+          <div class="faq-a">In most cases, yes. Bring a sample, photo, or reference and we'll match timber tone, hardware style, and finish as closely as the material allows.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">R<span class="amp">&amp;</span>R Furniture</div>
+        <p class="footer-tagline">Kitchens, islands, beds, wardrobes, wall panels, mirrors &amp; shelving &mdash; built to order in Tetovo.</p>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-label">Visit the Workshop</div>
+        <p>2X67+FVM<br>Karaorman Rd<br>Tetovo 1220, North Macedonia</p>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-label">Get in Touch</div>
+        <a href="tel:+38970224575">+389 70 224 575</a>
+        <a href="#quote">Request a Quote</a>
+        <a href="#about">About the Workshop</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> R&amp;R Furniture. All rights reserved.</span>
+      <span>Tetovo, North Macedonia</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #formStatus.success {
+    background: rgba(197,168,128,0.12);
+    border: 1px solid var(--brass-dim);
+    color: var(--brass-bright);
+    padding: 14px 18px;
+    border-radius: 2px;
+    font-size: 0.93rem;
+  }
+  #formStatus.error {
+    background: rgba(200,80,80,0.1);
+    border: 1px solid rgba(200,80,80,0.3);
+    color: #e89090;
+    padding: 14px 18px;
+    border-radius: 2px;
+    font-size: 0.93rem;
+  }
+</style>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const form     = document.getElementById('quoteForm');
+  const status   = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('submitBtn');
+  const btnText  = document.getElementById('btnText');
+  const btnSpinner = document.getElementById('btnSpinner');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Client-side validation
+    const firstName   = document.getElementById('fname').value.trim();
+    const lastName    = document.getElementById('lname').value.trim();
+    const email       = document.getElementById('email').value.trim();
+    const phone       = document.getElementById('phone').value.trim();
+    const projectType = document.getElementById('ptype').value;
+    const details     = document.getElementById('details').value.trim();
+
+    if (!firstName || !lastName || !email || !projectType) {
+      showStatus('error', 'Please fill in all required fields (First Name, Last Name, Email, and Project Type).');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showStatus('error', 'Please enter a valid email address.');
+      return;
+    }
+
+    // Loading state
+    setLoading(true);
+    hideStatus();
+
+    try {
+      const res = await fetch('/.netlify/functions/submit-quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstName, lastName, email, phone, projectType, details }),
+      });
+
+      if (res.ok) {
+        showStatus('success', '✓ Your quote request has been sent. We’ll be in touch shortly.');
+        form.reset();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        showStatus('error', data.error || 'Something went wrong. Please try again or call us directly.');
+      }
+    } catch (err) {
+      showStatus('error', 'Could not reach the server. Please check your connection or call us directly.');
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  function setLoading(on) {
+    submitBtn.disabled = on;
+    btnText.style.display   = on ? 'none'   : 'inline';
+    btnSpinner.style.display = on ? 'inline' : 'none';
+  }
+
+  function showStatus(type, msg) {
+    status.className = type;
+    status.textContent = msg;
+    status.style.display = 'block';
+    status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function hideStatus() {
+    status.style.display = 'none';
+    status.className = '';
+  }
+</script>
+
+</body>
+</html>
